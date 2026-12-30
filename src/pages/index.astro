@@ -11,7 +11,7 @@ import roomlyCover from '../assets/roomly/Cover.png';
 const commercialProjects = [
   {
     company: 'Персона Клиник',
-    tag: 'Web · Личный кабинет · Лояльность · в составе Belberry',
+    tags: ['Web', 'Личный кабинет', 'Лояльность', 'в составе Belberry'],
     status: 'ЛК под NDA',
     href: 'https://personaclinic.ru/',
     description:
@@ -19,42 +19,42 @@ const commercialProjects = [
   },
   {
     company: 'Трансстройбанк',
-    tag: 'Fintech · Web · в составе Belberry',
+    tags: ['Fintech', 'Web', 'в составе Belberry'],
     href: 'https://transstroybank.ru/chastnym-klientam/currency-exchange/moskva/#tariffs',
     description:
       'Проектирование интерактивной карты банков и отделений с валютной конвертацией для покупки.',
   },
   {
     company: 'Nanodent',
-    tag: 'E-commerce · Фильтрация · Каталог',
+    tags: ['E-commerce', 'Фильтрация', 'Каталог', 'в составе Belberry'],
     href: 'https://nanodent.ru/catalog/?filter_brand%5B%5D=11759',
     description:
       'Редизайн каталога, карточек товаров, форм и страницы «Бренды». Спроектировал систему фильтрации с нуля на основе кабинетного анализа продукции (индекс RDA, текстура, наличие фтора и др.).',
   },
   {
     company: 'Postal GO',
-    tag: 'Telegram Mini App · AdTech',
+    tags: ['Telegram Mini App', 'AdTech'],
     status: 'В проде',
     description:
       'Проектирование Telegram Mini App для учёта и управления рекламными кампаниями одного из крупнейших рекламных ботов.',
   },
   {
     company: 'Бот комментариев для MAX',
-    tag: 'Мессенджер MAX · Bot UI',
+    tags: ['Мессенджер MAX', 'Bot UI'],
     status: 'В проде',
     description:
       'Интерфейс бота, который добавляет нативную механику комментариев и шеринга к постам в группах мессенджера MAX.',
   },
   {
     company: 'Литфонд',
-    tag: 'Корпоративный сайт · Web',
+    tags: ['Корпоративный сайт', 'Web', 'в составе Belberry'],
     href: 'https://lit-fond.ru/',
     description:
       'Проектирование и дизайн корпоративного сайта фонда.',
   },
   {
     company: 'Цирк Кудзинова',
-    tag: 'Web · Развлечения · в составе Belberry',
+    tags: ['Web', 'Развлечения', 'в составе Belberry'],
     href: 'https://cirk-kudzinov.ru/',
     description:
       'Дизайн сайта для одного из крупнейших цирков в РФ с фокусом на афишу и билетный сценарий.',
@@ -101,7 +101,7 @@ const commercialProjects = [
       <div class="projects-grid">
         <ProjectCard
           title="Generate Bot"
-          tag="Product · A/B-тесты"
+          tag="Product"
           description="Оптимизация воронки, монетизации и повторных покупок в Telegram-боте для обработки фото."
           href="/generate-bot"
           image={generateBotCover}
@@ -152,7 +152,11 @@ const commercialProjects = [
                 )}
                 {item.status && <span class="nda-status">{item.status}</span>}
               </div>
-              <span class="nda-tag">{item.tag}</span>
+              <div class="nda-tags">
+                {item.tags.map((tag) => (
+                  <span class="nda-chip">{tag}</span>
+                ))}
+              </div>
             </div>
             <p class="nda-desc">{item.description}</p>
           </article>
@@ -279,7 +283,7 @@ const commercialProjects = [
   .nda-left {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 10px;
   }
 
   .nda-title-row {
@@ -319,9 +323,23 @@ const commercialProjects = [
     line-height: 1.4;
   }
 
-  .nda-tag {
-    font-size: 13px;
-    color: var(--text-faint);
+  .nda-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nda-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    white-space: nowrap;
   }
 
   .nda-desc {
