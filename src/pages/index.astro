@@ -8,24 +8,55 @@ import clearledgerCover from '../assets/clearledger/Case1-Cover.png';
 import generateBotCover from '../assets/generate-bot/Cover.png';
 import roomlyCover from '../assets/roomly/Cover.png';
 
-const ndaProjects = [
+const commercialProjects = [
   {
     company: 'Персона Клиник',
     tag: 'Web · Личный кабинет · Лояльность',
+    status: 'NDA',
     description:
       'Редизайн сайта крупной сети клиник с нуля, проектирование личного кабинета пациента с медицинскими данными и системы лояльности.',
   },
   {
     company: 'Трансстройбанк',
     tag: 'Fintech · Web',
+    status: 'NDA',
     description:
       'Проектирование интерактивной карты банков и отделений с валютной конвертацией для покупки.',
   },
   {
-    company: 'Цирк Кудзинова',
-    tag: 'Web · E-commerce',
+    company: 'Nanodent',
+    tag: 'E-commerce · Фильтрация · Каталог',
+    href: 'https://nanodent.ru/catalog/?filter_brand%5B%5D=11759',
     description:
-      'Дизайн сайта для одного из крупнейших цирков в РФ с фокусом на афишу и покупку билетов.',
+      'Редизайн каталога, карточек товаров, форм и страницы «Бренды». Спроектировал систему фильтрации с нуля на основе кабинетного анализа продукции (индекс RDA, текстура, наличие фтора и др.).',
+  },
+  {
+    company: 'Postal GO',
+    tag: 'Telegram Mini App · AdTech',
+    status: 'В проде',
+    description:
+      'Проектирование Telegram Mini App для учёта и управления рекламными кампаниями одного из крупнейших рекламных ботов.',
+  },
+  {
+    company: 'Бот комментариев для MAX',
+    tag: 'Мессенджер MAX · Bot UI',
+    status: 'В проде',
+    description:
+      'Интерфейс бота, который добавляет нативную механику комментариев и шеринга к постам в группах мессенджера MAX.',
+  },
+  {
+    company: 'Литфонд',
+    tag: 'Корпоративный сайт · Web',
+    href: 'https://lit-fond.ru/',
+    description:
+      'Проектирование и дизайн корпоративного сайта фонда.',
+  },
+  {
+    company: 'Цирк Кудзинова',
+    tag: 'Web · Развлечения',
+    status: 'NDA',
+    description:
+      'Дизайн сайта для одного из крупнейших цирков в РФ с фокусом на афишу и билетный сценарий.',
   },
 ];
 ---
@@ -98,14 +129,28 @@ const ndaProjects = [
     <div class="container">
       <div class="block-head">
         <h2 class="block-title">Коммерческий опыт</h2>
-        <span class="nda-badge">🔒 NDA · покажу макеты на созвоне</span>
+        <span class="nda-badge">Живые проекты и NDA (покажу на созвоне)</span>
       </div>
 
       <div class="nda-list">
-        {ndaProjects.map((item) => (
+        {commercialProjects.map((item) => (
           <article class="nda-row">
             <div class="nda-left">
-              <h3 class="nda-company">{item.company}</h3>
+              <div class="nda-title-row">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="nda-company nda-link"
+                  >
+                    {item.company} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <h3 class="nda-company">{item.company}</h3>
+                )}
+                {item.status && <span class="nda-status">{item.status}</span>}
+              </div>
               <span class="nda-tag">{item.tag}</span>
             </div>
             <p class="nda-desc">{item.description}</p>
@@ -236,10 +281,41 @@ const ndaProjects = [
     gap: 4px;
   }
 
+  .nda-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   .nda-company {
     font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.015em;
+  }
+
+  .nda-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease, opacity 150ms ease;
+  }
+
+  .nda-link:hover {
+    text-decoration-color: var(--text);
+  }
+
+  .nda-status {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    line-height: 1.4;
   }
 
   .nda-tag {
